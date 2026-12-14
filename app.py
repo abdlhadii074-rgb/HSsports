@@ -88,18 +88,23 @@ with st.form("car_details"):
 
     submitted = st.form_submit_button("Predict Car Price")
 
+
 if submitted:
     input_df = pd.DataFrame([values], columns=features)
 
     try:
-        predicted_price = float(model.predict(input_df)[0])
+        prediction = model.predict(input_df)[0]
 
-        st.subheader("Estimated Selling Price")
-        st.success(f"₹ {predicted_price:,.0f} INR")
+        # INR se PKR conversion (approximate rate)
+        INR_TO_PKR = 3.25
+        price_pkr = prediction * INR_TO_PKR
 
+        st.success(
+            f"Estimated Car Price: PKR {price_pkr:,.0f}"
+        )
         st.caption(
-            "This is an estimate, not a guaranteed market offer. "
-            "Actual prices vary with condition, location and demand."
+            "Note: Model trained on Indian used-car data. "
+            "PKR amount is a converted estimate, not a Pakistani market prediction."
         )
 
     except Exception as error:
